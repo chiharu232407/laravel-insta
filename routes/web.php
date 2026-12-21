@@ -14,7 +14,9 @@ use App\Http\Controllers\ProfileController;
 Route::get('/', function () {
     return view('welcome');
 });
-
+Route::get('/', function () {
+    return view('welcome to');
+});
 Auth::routes();
 
 Route::group(['middleware' => 'auth'], function()
