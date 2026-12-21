@@ -14,6 +14,9 @@ use App\Http\Controllers\ProfileController;
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/', function () {
+    return view('welcome to');
+});
 
 Route::get('/home', function () {
     return view('welcome_one');
