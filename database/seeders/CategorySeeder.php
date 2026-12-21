@@ -56,6 +56,12 @@ class CategorySeeder extends Seeder
                 'name' => 'Category6',
                 'created_at' => NOW(),
                 'updated_at' => NOW()
+            ],
+
+             [
+                'name' => 'Category7',
+                'created_at' => NOW(),
+                'updated_at' => NOW()
             ]
         ];
 
