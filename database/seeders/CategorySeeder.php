@@ -62,7 +62,13 @@ class CategorySeeder extends Seeder
                 'name' => 'Category7',
                 'created_at' => NOW(),
                 'updated_at' => NOW()
+            ],
+            [
+                'name' => 'Category8',
+                'created_at' => NOW(),
+                'updated_at' => NOW()
             ]
+
         ];
 
         $this->category->insert($categories);
