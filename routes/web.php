@@ -17,6 +17,11 @@ Route::get('/', function () {
 Route::get('/', function () {
     return view('welcome to');
 });
+
+Route::get('/home', function () {
+    return view('welcome_one');
+});
+
 Auth::routes();
 
 Route::group(['middleware' => 'auth'], function()
