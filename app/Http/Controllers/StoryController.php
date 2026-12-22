@@ -18,7 +18,7 @@ class StoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'body' => 'required_without:image|min:1|max:255',
+            'body' => 'nullable|required_without:image|max:255',
             'image' => 'required_without:body|mimes:jpeg,png,jpg,gif|max:1048'
         ]);
 
