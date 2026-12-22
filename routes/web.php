@@ -10,6 +10,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StoryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -57,6 +58,9 @@ Route::group(['middleware' => 'auth'], function()
 
     Route::get('/profile/{id}/followers', [ProfileController::class, 'followers'])->name('profile.followers');
     Route::get('/profile/{id}/followings', [ProfileController::class, 'followings'])->name('profile.followings');
+
+    // STORY
+    Route::post('story/store', [StoryController::class, 'store'])->name('story.store');
 
     // ADMIN
     Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'admin'], function()
