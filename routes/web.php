@@ -11,6 +11,7 @@ use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StoryController;
+use App\Http\Controllers\DmController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -61,6 +62,11 @@ Route::group(['middleware' => 'auth'], function()
 
     // STORY
     Route::post('story/store', [StoryController::class, 'store'])->name('story.store');
+    // Direct Message
+    Route::get('/dm',[DmController::class,'index'])->name('dm.index');
+    Route::get('/dm/{user_id}',[DmController::class,'show'])->name('dm.show');
+    Route::post('/dm/{user_id}/store',[DmController::class,'store'])->name('dm.store');
+    Route::get('/dm/{user_id}/messages',[DmController::class,'messages'])->name('dm.messages');
 
     // ADMIN
     Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'admin'], function()
