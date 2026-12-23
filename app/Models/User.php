@@ -77,4 +77,9 @@ class User extends Authenticatable
     {
         return $this->followers()->where('follower_id', Auth::user()->id)->exists();
     }
+
+    public function stories()
+    {
+        return $this->hasMany(Story::class);
+    }
 }

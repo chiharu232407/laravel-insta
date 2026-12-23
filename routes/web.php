@@ -12,6 +12,8 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Session\Store;
+use App\Http\Controllers\StoryController;
+use App\Http\Controllers\DmController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -62,6 +64,13 @@ Route::group(['middleware' => 'auth'], function()
 
     // CATEGORY
     Route::get('/categories/{id}/show',[CategoryController::class,'show'])->name('category.show');
+    // STORY
+    Route::post('story/store', [StoryController::class, 'store'])->name('story.store');
+    // Direct Message
+    Route::get('/dm',[DmController::class,'index'])->name('dm.index');
+    Route::get('/dm/{user_id}',[DmController::class,'show'])->name('dm.show');
+    Route::post('/dm/{user_id}/store',[DmController::class,'store'])->name('dm.store');
+    Route::get('/dm/{user_id}/messages',[DmController::class,'messages'])->name('dm.messages');
 
     // ADMIN
     Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'admin'], function()

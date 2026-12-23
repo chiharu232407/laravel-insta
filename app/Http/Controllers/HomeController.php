@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Post;
 use App\Models\User;
+use App\Models\Story;
 use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
@@ -15,13 +16,14 @@ class HomeController extends Controller
      */
     private $post;
     private $user;
+    private $story;
 
-    public function __construct(Post $post, User $user)
+    public function __construct(Post $post, User $user, Story $story)
     {
         $this->post = $post;
         $this->user = $user;
+        $this->story =$story;
     }
-
     /**
      * Show the application dashboard.
      *
@@ -31,7 +33,12 @@ class HomeController extends Controller
     {
         $home_posts = $this->getHomePosts();
         $suggested_users = $this->getSuggestedUsers();
-        return view('users.home')->with('home_posts', $home_posts)->with('suggested_users', $suggested_users);
+        
+        $user_ids = Auth::user()->following->pluck('following_id')->push(Auth::user()->id);
+
+        $all_stories =$this->story->whereIn('user_id', $user_ids)->where('created_at', '>=', now()->subDay())->latest()->get();
+
+        return view('users.home')->with('home_posts', $home_posts)->with('suggested_users', $suggested_users)->with('all_stories', $all_stories);
     }
 
     // get the posts of the users that the auth user is following

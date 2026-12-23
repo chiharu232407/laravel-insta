@@ -33,6 +33,11 @@
 
                 @endif
             </div>
+            @if (Auth::user()->id !== $user->id)
+                <div class="col-auto p-2">
+                    <a href="{{ route('dm.show',$user->id) }}" class="btn btn-outline-secondary btn-sm fw-bold">Message</a>
+                </div>
+            @endif
         </div>
         <div class="row mb-3">
             <div class="col-auto">
