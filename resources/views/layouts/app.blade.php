@@ -82,6 +82,13 @@
                                 </a>
                             </li>
 
+                            {{-- Messages --}}
+                            <li class="nav-item" title="Messages">
+                                <a href="{{route('dm.index')}}" class="nav-link">
+                                    <i class=" fa-solid fa-paper-plane text-dark icon-sm"></i>
+                                </a>
+                            </li>
+
                             <li class="nav-item dropdown">
                                 <button id="account-dropdown" class="btn shadow-none nav-link" data-bs-toggle="dropdown">
                                     @if (Auth::user()->avatar)
