@@ -10,6 +10,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StoryController;
 use App\Http\Controllers\DmController;
 
 Route::get('/', function () {
@@ -59,6 +60,8 @@ Route::group(['middleware' => 'auth'], function()
     Route::get('/profile/{id}/followers', [ProfileController::class, 'followers'])->name('profile.followers');
     Route::get('/profile/{id}/followings', [ProfileController::class, 'followings'])->name('profile.followings');
 
+    // STORY
+    Route::post('story/store', [StoryController::class, 'store'])->name('story.store');
     // Direct Message
     Route::get('/dm',[DmController::class,'index'])->name('dm.index');
     Route::get('/dm/{user_id}',[DmController::class,'show'])->name('dm.show');

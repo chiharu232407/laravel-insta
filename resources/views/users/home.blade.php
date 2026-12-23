@@ -5,6 +5,14 @@
 @section('content')
     <div class="row gx-5">
         <div class="col-8 ">
+            @include('users.posts.stories.modals.create')
+            <button type="button" data-bs-toggle="modal" data-bs-target="#create-story" class="btn btn-secondary"><i
+                    class="fa-solid fa-circle-plus"></i>Story</button>
+                    @include('users.posts.stories.body')
+            @if ($errors->any())
+                <p class="text-danger small">{{ $errors->first() }}</p>
+            @endif
+
             @forelse ($home_posts as $post)
                 <div class="card mb-4">
                     {{-- title --}}
