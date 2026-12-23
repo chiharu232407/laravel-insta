@@ -9,20 +9,20 @@
     <div class="row align-items-center">
         <div class="col-auto">
             @if ($post->isLiked())
-                <form action="{{route('like.destroy', $post->id)}}" method="post">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-sm shadow-none p-0">
-                        <i class="fa-solid fa-heart text-danger"></i>
-                    </button>
-                </form>
+            <form action="{{route('like.destroy', $post->id)}}" method="post">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-sm shadow-none p-0">
+                    <i class="fa-solid fa-heart text-danger"></i>
+                </button>
+            </form>
             @else
-                <form action="{{ route('like.store', $post->id) }}" method="post">
-                    @csrf
-                    <button type="submit" class="btn btn-sm shadow-none p-0">
-                        <i class="fa-regular fa-heart"></i>
-                    </button>
-                </form>
+            <form action="{{ route('like.store', $post->id) }}" method="post">
+                @csrf
+                <button type="submit" class="btn btn-sm shadow-none p-0">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </form>
             @endif
 
         </div>
@@ -31,9 +31,9 @@
         </div>
         <div class="col text-end">
             @foreach ($post->categoryPost as $category_post)
-                <div class="badge bg-secondary bg-opacity-50">
-                    {{ $category_post->category->name }}
-                </div>
+            <a href="{{ route('category.show',$category_post->category->id) }}" class="badge bg-secondary bg-opacity-50 text-decoration-none">
+                {{ $category_post->category->name }}
+            </a>
             @endforeach
         </div>
     </div>
