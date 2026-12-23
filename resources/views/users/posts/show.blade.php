@@ -98,9 +98,9 @@
                         </div>
                         <div class="col text-end">
                             @foreach ($post->categoryPost as $category_post)
-                                <div class="badge bg-secondary bg-opacity-50">
+                                <a href="{{ route('category.show',$category_post->category->id) }}" class="badge bg-secondary bg-opacity-50 text-decoration-none">
                                     {{ $category_post->category->name }}
-                                </div>
+                                </a>
                             @endforeach
                         </div>
                     </div>

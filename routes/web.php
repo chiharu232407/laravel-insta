@@ -10,6 +10,8 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CategoryController;
+use Illuminate\Session\Store;
 
 Route::get('/', function () {
     return view('welcome');
@@ -57,6 +59,9 @@ Route::group(['middleware' => 'auth'], function()
 
     Route::get('/profile/{id}/followers', [ProfileController::class, 'followers'])->name('profile.followers');
     Route::get('/profile/{id}/followings', [ProfileController::class, 'followings'])->name('profile.followings');
+
+    // CATEGORY
+    Route::get('/categories/{id}/show',[CategoryController::class,'show'])->name('category.show');
 
     // ADMIN
     Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'admin'], function()
