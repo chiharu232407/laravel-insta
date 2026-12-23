@@ -3,30 +3,35 @@
 @section('content')
     <h1>{{ $user->name }}</h1>
 
-    @forelse ($messages as $message)
-        @if ($message->sender_id === Auth::user()->id)
-            {{-- 自分のメッセージ --}}
-            <div class="d-flex justify-content-end mb-2">
-                <div class="bg-primary text-white rounded-4 px-3 py-2">
-                    {{ $message->body }}
-                </div>
-            </div>
-        @else
-            {{-- 相手のメッセージ --}}
-            <div class="d-flex justify-content-start mb-2">
-                <div class="bg-white rounded-4 px-3 py-2">{{ $message->body }}</div>
-            </div>
-        @endif
-    @empty
-        <p class="text-muted text-center">No messages yet.</p>
-    @endforelse
-
-
-
+    <div id="chat-box" class="overflow-auto" style="height: 60vh;">
+        @include('users.dm.messages')
+    </div>
 
     <form action="{{ route('dm.store', $user->id) }}" method="post" class="d-flex gap-2 mt-5">
         @csrf
         <input type="text" name="body" class="form-control rounded-pill" placeholder="Message...">
         <button type="submit" class="btn btn-success rounded-pill px-4">Send</button>
     </form>
+
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        async function loadMessages() {
+            const response = await fetch("{{ route('dm.messages',$user->id) }}");
+
+            
+            if(response.ok){
+                const isAtBottom = chatBox.scrollHeight - chatBox.scrollTop - chatBox.clientHeight < 50
+
+                chatBox.innerHTML = await response.text();
+
+                if(isAtBottom){
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }
+            }   
+        }
+
+        setInterval(loadMessages, 3000);
+    </script>
 @endsection

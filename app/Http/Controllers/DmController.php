@@ -19,34 +19,32 @@ class DmController extends Controller
     }
 
     public function index()
-    {   
+    {
         $my_id = Auth::user()->id;
 
         $messages = $this->message
-                    ->where('sender_id',$my_id)
-                    ->orWhere('receiver_id',$my_id)
-                    ->latest()
-                    ->get();
-        
-        $partners =[];
-        foreach($messages as $message){
-            if($message->sender_id === $my_id){
+            ->where('sender_id', $my_id)
+            ->orWhere('receiver_id', $my_id)
+            ->latest()
+            ->get();
+
+        $partners = [];
+        foreach ($messages as $message) {
+            if ($message->sender_id === $my_id) {
                 $partner = $message->receiver;
-            }
-            else{
+            } else {
                 $partner = $message->sender;
             }
             $partners[$partner->id] = $partner;
-
         }
 
         $all_users = $this->user->where('id', '!=', $my_id)
-                                ->whereNotIn('id',array_keys($partners))                        
-                                ->get();
+            ->whereNotIn('id', array_keys($partners))
+            ->get();
 
         return view('users.dm.index')
-                ->with('partners',$partners)
-                ->with('all_users',$all_users);
+            ->with('partners', $partners)
+            ->with('all_users', $all_users);
     }
 
     public function show($user_id)
@@ -55,16 +53,33 @@ class DmController extends Controller
         $my_id = Auth::user()->id;
 
         $messages = $this->message
-            ->where(function($query) use($my_id, $user_id) {
+            ->where(function ($query) use ($my_id, $user_id) {
                 $query->where('sender_id', $my_id)->where('receiver_id', $user_id);
             })
-            ->orWhere(function($query) use($my_id, $user_id){
-                $query->where('sender_id',$user_id)->where('receiver_id',$my_id);
+            ->orWhere(function ($query) use ($my_id, $user_id) {
+                $query->where('sender_id', $user_id)->where('receiver_id', $my_id);
             })
             ->oldest()
             ->get();
 
-        return view('users.dm.show')->with('user', $user)->with('messages',$messages);
+        return view('users.dm.show')->with('user', $user)->with('messages', $messages);
+    }
+
+    public function messages($user_id)
+    {
+        $my_id = Auth::user()->id;
+
+        $messages = $this->message
+            ->where(function ($query) use ($my_id, $user_id) {
+                $query->where('sender_id', $my_id)->where('receiver_id', $user_id);
+            })
+            ->orWhere(function ($query) use ($my_id, $user_id) {
+                $query->where('sender_id', $user_id)->where('receiver_id', $my_id);
+            })
+            ->oldest()
+            ->get();
+        
+        return view('users.dm.messages')->with('messages',$messages);
     }
 
     public function store(Request $request, $user_id)

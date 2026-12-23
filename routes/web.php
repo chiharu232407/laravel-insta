@@ -63,6 +63,7 @@ Route::group(['middleware' => 'auth'], function()
     Route::get('/dm',[DmController::class,'index'])->name('dm.index');
     Route::get('/dm/{user_id}',[DmController::class,'show'])->name('dm.show');
     Route::post('/dm/{user_id}/store',[DmController::class,'store'])->name('dm.store');
+    Route::get('/dm/{user_id}/messages',[DmController::class,'messages'])->name('dm.messages');
 
     // ADMIN
     Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'admin'], function()
